@@ -49,6 +49,7 @@ development project, in this order:
 | --- | --- |
 | [database/schema.sql](database/schema.sql) | Creates `category` and `products`, with constraints and RLS enabled |
 | [database/seed.sql](database/seed.sql) | Adds 6 categories and 25 products; safe to run again |
+| [database/permissions.sql](database/permissions.sql) | Makes both tables readable, and only readable, by app users |
 
 [database/queries.sql](database/queries.sql) holds the everyday stock questions: filter, search, sort,
 join, count and one targeted update.
@@ -78,6 +79,24 @@ One category has many products, and each product belongs to exactly one category
 rejects a product whose category does not exist, and refuses to delete a category that still has
 products.
 
+### Who can do what
+
+A request from the app has to pass three separate checks:
+
+1. **Exposure.** The Data API only serves tables in exposed schemas. `public` is exposed.
+2. **Privileges (GRANT).** `anon` (guests) and `authenticated` (signed-in users) hold `SELECT` on the
+   two tables and nothing else, so every insert, update and delete is refused.
+3. **Row policies (RLS).** These decide which rows a permitted read returns: every category, and
+   products where `is_available` is true.
+
+The publishable key is meant to be public. It says which project is being called, not who is calling,
+and it can do only what the three checks allow. The database password and the secret or service-role
+key bypass them, so they never go in the app, in Git or in Postman exports.
+
+To repeat the API tests, import
+[docs/campusstore.postman_collection.json](docs/campusstore.postman_collection.json) into Postman and
+create an environment with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
+
 ## Milestones
 
 Each milestone is a commit with a matching tag (`assignment-1`, `assignment-2`, ...). What was
@@ -92,3 +111,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-5` | Two-column `FlatList`, product count header, separate empty and not-found screens |
 | `assignment-6` | `category` and `products` tables with keys, constraints and RLS. The app still uses local arrays |
 | `assignment-7` | Seed data and SQL query exercises |
+| `assignment-8` | Read-only grants and RLS policies, Postman collection |

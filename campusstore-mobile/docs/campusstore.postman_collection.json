@@ -1,0 +1,261 @@
+{
+  "info": {
+    "name": "CampusStore Data API",
+    "description": "Reads that must work and writes that must fail with the publishable key. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in a Postman environment. Never use a secret or service-role key here.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "All categories",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "pm.test('at least 5 categories', () => pm.expect(rows.length).to.be.at.least(5));",
+              "pm.collectionVariables.set('CATEGORY_ID', rows[0].id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{SUPABASE_PUBLISHABLE_KEY}}"
+          }
+        ],
+        "url": "{{SUPABASE_URL}}/rest/v1/category?select=id,name,image&order=id"
+      }
+    },
+    {
+      "name": "All products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('at least 15 products', () => pm.expect(pm.response.json().length).to.be.at.least(15));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{SUPABASE_PUBLISHABLE_KEY}}"
+          }
+        ],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?select=id,name,price,category_id"
+      }
+    },
+    {
+      "name": "Products in one category",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "pm.test('every row is in that category', () => {",
+              "  pm.expect(rows.length).to.be.above(0);",
+              "  rows.forEach((row) => pm.expect(row.category_id).to.eql(pm.collectionVariables.get('CATEGORY_ID')));",
+              "});",
+              "pm.collectionVariables.set('PRODUCT_ID', rows[0].id);",
+              "pm.collectionVariables.set('PRODUCT_PRICE', rows[0].price);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{SUPABASE_PUBLISHABLE_KEY}}"
+          }
+        ],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?select=id,name,price,category_id&category_id=eq.{{CATEGORY_ID}}"
+      }
+    },
+    {
+      "name": "Products under 100, cheapest first",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const prices = pm.response.json().map((row) => row.price);",
+              "pm.test('all under 100 and ascending', () => {",
+              "  prices.forEach((price) => pm.expect(price).to.be.below(100));",
+              "  pm.expect(prices).to.eql([...prices].sort((a, b) => a - b));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{SUPABASE_PUBLISHABLE_KEY}}"
+          }
+        ],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?select=name,price&price=lt.100&order=price.asc"
+      }
+    },
+    {
+      "name": "Guest PATCH price (must fail)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('write is refused', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));",
+              "pm.test('Postgres says permission denied', () => pm.expect(pm.response.json().code).to.eql('42501'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{SUPABASE_PUBLISHABLE_KEY}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?id=eq.{{PRODUCT_ID}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"price\": {{PRODUCT_PRICE}} }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Guest INSERT category (must fail)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('write is refused', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));",
+              "pm.test('Postgres says permission denied', () => pm.expect(pm.response.json().code).to.eql('42501'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{SUPABASE_PUBLISHABLE_KEY}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{SUPABASE_URL}}/rest/v1/category",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"Not allowed\", \"image\": \"https://example.com/x.png\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Guest DELETE product (must fail)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('write is refused', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));",
+              "pm.test('Postgres says permission denied', () => pm.expect(pm.response.json().code).to.eql('42501'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{SUPABASE_PUBLISHABLE_KEY}}"
+          }
+        ],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?id=eq.{{PRODUCT_ID}}"
+      }
+    },
+    {
+      "name": "Price is unchanged",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('price is the same as before the writes', () => pm.expect(pm.response.json()[0].price).to.eql(pm.collectionVariables.get('PRODUCT_PRICE')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{SUPABASE_PUBLISHABLE_KEY}}"
+          }
+        ],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?select=id,price&id=eq.{{PRODUCT_ID}}"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "CATEGORY_ID",
+      "value": ""
+    },
+    {
+      "key": "PRODUCT_ID",
+      "value": ""
+    },
+    {
+      "key": "PRODUCT_PRICE",
+      "value": ""
+    }
+  ]
+}

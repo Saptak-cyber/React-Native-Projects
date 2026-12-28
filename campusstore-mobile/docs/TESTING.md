@@ -95,3 +95,21 @@ Bad writes were tried inside one transaction that was rolled back at the end.
 
 Rows were added with SQL. The brief also asks for one row added by hand in the Supabase Table Editor,
 which has not been done.
+
+## A8: Data API security
+
+The Postman collection was run from the command line with `newman` and the publishable key: 8 requests,
+16 assertions, 0 failures.
+
+| Request | Observed |
+| --- | --- |
+| GET all categories, all products | 200, 6 and 25 rows |
+| GET products for one real category id | 200, only that category's rows |
+| GET products under ₹100 sorted by price | 200, ascending |
+| Guest PATCH of a price | 401, `42501 permission denied for table products` |
+| Guest POST category, guest DELETE product | 401, `42501` |
+| GET the same product afterwards | Price unchanged |
+| Product set to `is_available = false` | Disappears from guest reads, and returns once set back to true |
+
+Privileges read back from Postgres: `anon` and `authenticated` both have SELECT = true and INSERT,
+UPDATE, DELETE = false on both tables. RLS is on, with one SELECT policy per table.
