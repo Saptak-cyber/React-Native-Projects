@@ -38,13 +38,14 @@ npm test                # Node 22.18 or newer; no extra test library
 CartProvider
 └── Root Stack (src/app/_layout.tsx)
     ├── (tabs)             Home and Explore, native tab bar
+    ├── cart               every selected product, with totals
     └── category/[id]      one screen for every category; Home pushes the category id
 ```
 
 ```text
 src/
   app/          screens and layouts (Expo Router turns each file into a route)
-  components/   CategoryCard, ProductCard, StatusMessage, tab bar
+  components/   cards, cart bar, quantity selector, status messages, tab bar
   constants/    colours
   context/      CartContext, the shared basket
   types/        Category, Product and CartItem
@@ -147,3 +148,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-11` | Shared basket: `CartItem`, `CartProvider`, `useCart`; ADD works |
 | `assignment-12` | ADD becomes a minus / count / plus selector, driven by the shared count |
 | `assignment-13` | Cart bar with derived item count and total, `/cart` route |
+| `assignment-14` | Cart screen: line totals, remove, clear with confirmation, empty state |

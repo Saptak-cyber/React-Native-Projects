@@ -191,3 +191,16 @@ phone.
 | Last product and last category card | Device | Both can be scrolled fully into view above the bar |
 
 ![Bar on a category](evidence/a13-bar-category.jpg) ![Bar on Home](evidence/a13-bar-home.jpg)
+
+## A14: cart screen
+
+| Check | How | Observed |
+| --- | --- | --- |
+| ₹80 x 2 and ₹25 x 3 | Unit test and device | 2 rows, line totals ₹160.00 and ₹75.00, 5 items, ₹235.00 |
+| Remove the ₹80 row | Unit test and device | Pen row stays: 3 items, ₹75.00 |
+| Plus on the cart screen | Device | 4 items, ₹100.00 |
+| Clear cart, then Cancel | Device | Nothing changes |
+| Clear cart, then Clear | Device | "Your cart is empty"; no total and no clear button left |
+| Start Shopping | Device | Home, with no cart bar; both products show ADD again |
+
+![Cart](evidence/a14-cart.jpg) ![Confirm](evidence/a14-confirm.jpg) ![Empty cart](evidence/a14-empty.jpg)

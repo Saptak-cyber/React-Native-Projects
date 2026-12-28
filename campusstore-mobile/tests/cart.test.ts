@@ -6,6 +6,7 @@ import {
   countOf,
   decrementItem,
   formatRupees,
+  removeItem,
   totalAmountOf,
   totalItemsOf,
 } from '../src/utils/cart.ts';
@@ -71,4 +72,17 @@ test('two ₹50 notebooks and a ₹30 pen are 3 items and ₹130.00', () => {
 test('an empty basket totals zero', () => {
   assert.equal(totalItemsOf([]), 0);
   assert.equal(formatRupees(totalAmountOf([])), '₹0.00');
+});
+
+test('₹80 × 2 and ₹25 × 3 are 5 units in 2 rows, and removing one row keeps the other', () => {
+  const pencils = product('6', 'Colour Pencil Set', 80);
+  const pen = product('7', 'Metal Ball Pen', 25);
+  const basket = [pencils, pencils, pen, pen, pen].reduce(addItem, []);
+  assert.equal(basket.length, 2);
+  assert.equal(totalItemsOf(basket), 5);
+  assert.equal(formatRupees(totalAmountOf(basket)), '₹235.00');
+
+  const left = removeItem(basket, '6');
+  assert.deepEqual(left.map((item) => item.product.id), ['7']);
+  assert.equal(formatRupees(totalAmountOf(left)), '₹75.00');
 });

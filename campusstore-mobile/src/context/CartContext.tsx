@@ -2,12 +2,21 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 
 import type { CartItem } from '@/types/cart';
 import type { Product } from '@/types/product';
-import { addItem, countOf, decrementItem, totalAmountOf, totalItemsOf } from '@/utils/cart';
+import {
+  addItem,
+  countOf,
+  decrementItem,
+  removeItem,
+  totalAmountOf,
+  totalItemsOf,
+} from '@/utils/cart';
 
 type CartContextValue = {
   cartItems: CartItem[];
   addToCart: (product: Product) => void;
   decrementQuantity: (productId: string) => void;
+  removeFromCart: (productId: string) => void;
+  clearCart: () => void;
   getProductCount: (productId: string) => number;
   totalItems: number;
   totalAmount: number;
@@ -25,6 +34,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const decrementQuantity = (productId: string) =>
     setCartItems((items) => decrementItem(items, productId));
 
+  const removeFromCart = (productId: string) =>
+    setCartItems((items) => removeItem(items, productId));
+
+  const clearCart = () => setCartItems([]);
+
   const getProductCount = (productId: string) => countOf(cartItems, productId);
 
   // Worked out from the rows on every render, so they can never disagree with the basket.
@@ -37,6 +51,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         cartItems,
         addToCart,
         decrementQuantity,
+        removeFromCart,
+        clearCart,
         getProductCount,
         totalItems,
         totalAmount,
