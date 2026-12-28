@@ -71,6 +71,32 @@ they arrive.
 | Category exists, no products | "Nothing on this shelf yet" |
 | No category with that id | "Category not found" |
 
+## The basket
+
+`CartProvider` sits above the router, so there is one basket and every screen reads the same one. Its
+only state is a list of rows:
+
+```ts
+type CartItem = { product: Product; count: number };
+```
+
+`product.quantity` is the pack size printed on the item ("200 pages"). `count` is how many the
+shopper picked. They are never mixed.
+
+| Action | Result |
+| --- | --- |
+| `addToCart(product)` | New row with count 1, or count + 1 on the existing row |
+| `decrementQuantity(id)` | Count - 1; the row goes at zero; an unknown id changes nothing |
+| `removeFromCart(id)` | Removes the whole row |
+| `clearCart()` | Empties the basket |
+
+Rows are matched by `product.id`, never by name. `totalItems` and `totalAmount` are calculated from
+the rows on every render. Storing them separately would let them drift away from the basket.
+
+The basket lives in memory only, so restarting the app empties it. It also keeps the price from the
+moment an item was added, even if the price changes in the database later. Cart actions never write
+to the database.
+
 ## Database
 
 The backend is a Supabase (PostgreSQL) project. Run these files in the SQL Editor of a fresh
@@ -149,3 +175,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-12` | ADD becomes a minus / count / plus selector, driven by the shared count |
 | `assignment-13` | Cart bar with derived item count and total, `/cart` route |
 | `assignment-14` | Cart screen: line totals, remove, clear with confirmation, empty state |
+| `assignment-15` | Double-tap navigation bug fixed, full shopping flow regression, cart documentation |

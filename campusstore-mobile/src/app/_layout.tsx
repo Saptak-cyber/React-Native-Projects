@@ -20,6 +20,9 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: Colors.paper },
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Home' }} />
+        {/* Singular: a quick double tap must not stack two copies, which makes Back look broken. */}
+        <Stack.Screen name="category/[id]" dangerouslySingular />
+        <Stack.Screen name="cart" dangerouslySingular />
       </Stack>
     </CartProvider>
   );

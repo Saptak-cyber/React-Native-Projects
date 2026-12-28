@@ -204,3 +204,23 @@ phone.
 | Start Shopping | Device | Home, with no cart bar; both products show ADD again |
 
 ![Cart](evidence/a14-cart.jpg) ![Confirm](evidence/a14-confirm.jpg) ![Empty cart](evidence/a14-empty.jpg)
+
+## A15: full shopping flow
+
+**Bug found and fixed.** Two quick taps on a category opened the screen twice, so the first Back
+seemed to do nothing. View Cart had the same risk. Both routes are now marked `dangerouslySingular` in
+the root layout, which keeps one copy of each.
+
+| Check | Observed |
+| --- | --- |
+| Double tap on a category, then one Back | Before the fix: still on the category. After: Home |
+| Double tap on View Cart, then one Back | Back on the category |
+| Gym Shaker, 2 x Dark Chocolate Chunks and Vanilla Cupcake from two categories | Product cards, cart bar on Home and category, and cart screen all agree: 4 items, ₹534.00 |
+| Chocolate removed in the cart, then Back | 2 items, ₹344.00 everywhere; chocolate shows ADD again |
+| Clear, then add again | Works: 1 item, ₹749.00 |
+| App restarted | Basket empty |
+| Checksum of the `products` table before and after | Identical |
+| Empty category, unknown id, API unreachable | Three different messages; Try again recovers |
+| Text at 130% on a 320 dp wide phone, count of 10 | Selector and total wrap onto their own lines, nothing overlaps |
+
+![Category](evidence/a15-category.jpg) ![Cart](evidence/a15-cart.jpg)
