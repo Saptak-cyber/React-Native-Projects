@@ -243,3 +243,18 @@ bottom safe-area inset grew from 24 to 259 when the keyboard opened, on top of t
 | 320 dp wide phone, keyboard open | Device | Form scrolls until the submit button is above the keyboard; pressing it works |
 
 ![Account entry on Home](evidence/a16-account-entry.jpg) ![Validation error](evidence/a16-error.jpg) ![Sign in](evidence/a16-sign-in.jpg) ![Small phone, keyboard open](evidence/a16-keyboard-small.jpg)
+
+## A17: Supabase Auth
+
+All accounts are made-up addresses on the local stack.
+
+| Check | Observed |
+| --- | --- |
+| Sign in with an account that does not exist | "That email and password do not match an account."; stays on the form |
+| API unreachable | "Could not reach the server..."; stays on the form |
+| Sign up, Create account tapped five times quickly | One sign-up request in the server log; Profile opens |
+| New account in the Auth database | Present, with the full name in its metadata |
+| Email confirmation on, then sign up | "Check your email to confirm your account..."; Profile does not open |
+| Sign in before confirming | "Confirm your email address first, then sign in." |
+
+![Wrong details](evidence/a17-wrong-password.jpg) ![Offline](evidence/a17-offline.jpg) ![Signed in](evidence/a17-signed-in.jpg) ![No session](evidence/a17-no-session.jpg)

@@ -1,7 +1,9 @@
-import { Stack } from 'expo-router';
+import { isAuthRetryableFetchError, type AuthError } from '@supabase/supabase-js';
+import { Stack, useRouter } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Keyboard,
   KeyboardAvoidingView,
   Pressable,
@@ -15,12 +17,32 @@ import { initialWindowMetrics } from 'react-native-safe-area-context';
 
 import { Colors } from '@/constants/theme';
 import { MIN_PASSWORD_LENGTH, validateAuthForm, type AuthMode } from '@/utils/validation';
+import { MISSING_CONFIG_MESSAGE, supabase } from '../../utils/supabase';
+
+/** Turns an Auth error into a short message. Codes: https://supabase.com/docs/guides/auth/debugging/error-codes */
+function describeAuthError(error: AuthError): string {
+  if (isAuthRetryableFetchError(error)) {
+    return 'Could not reach the server. Check your connection and try again.';
+  }
+  switch (error.code) {
+    case 'invalid_credentials':
+      return 'That email and password do not match an account.';
+    case 'user_already_exists':
+    case 'email_exists':
+      return 'An account with this email already exists. Sign in instead.';
+    case 'email_not_confirmed':
+      return 'Confirm your email address first, then sign in.';
+    default:
+      return error.message;
+  }
+}
 
 // Taken once at startup. The live inset grows to include the open keyboard on Android, and
 // KeyboardAvoidingView already makes room for that, so using it would leave a large blank gap.
 const BOTTOM_INSET = initialWindowMetrics?.insets.bottom ?? 0;
 
 export default function SignupScreen() {
+  const router = useRouter();
   const headerHeight = useHeaderHeight();
   const [mode, setMode] = useState<AuthMode>('sign-up');
   const [fullName, setFullName] = useState('');
@@ -29,6 +51,9 @@ export default function SignupScreen() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  // A ref changes immediately, so a second tap is blocked even before the button re-renders.
+  const requestInFlight = useRef(false);
 
   const isSignUp = mode === 'sign-up';
   const title = isSignUp ? 'Create your account' : 'Welcome back';
@@ -42,7 +67,9 @@ export default function SignupScreen() {
     setNotice('');
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    if (requestInFlight.current) return;
+
     Keyboard.dismiss();
     setNotice('');
 
@@ -50,7 +77,44 @@ export default function SignupScreen() {
     setError(problem ?? '');
     if (problem) return;
 
-    setNotice('The form is valid. Accounts are not connected yet, so you are not signed in.');
+    if (!supabase) {
+      setError(MISSING_CONFIG_MESSAGE);
+      return;
+    }
+
+    requestInFlight.current = true;
+    setSubmitting(true);
+
+    try {
+      const { data, error: authError } = isSignUp
+        ? await supabase.auth.signUp({
+            email: email.trim(),
+            password,
+            options: { data: { full_name: fullName.trim() } },
+          })
+        : await supabase.auth.signInWithPassword({ email: email.trim(), password });
+
+      if (authError) {
+        setError(describeAuthError(authError));
+        return;
+      }
+
+      setPassword('');
+      setConfirmPassword('');
+
+      // A user without a session is not signed in: the email still has to be confirmed.
+      if (!data.session) {
+        setNotice('Check your email to confirm your account, then sign in. You are not signed in yet.');
+        return;
+      }
+
+      router.replace('/profile');
+    } catch {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      requestInFlight.current = false;
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -140,13 +204,24 @@ export default function SignupScreen() {
         )}
 
         <Pressable
-          style={({ pressed }) => [styles.submit, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.submit, (pressed || submitting) && styles.pressed]}
           onPress={handleSubmit}
-          accessibilityRole="button">
-          <Text style={styles.submitText}>{submitLabel}</Text>
+          disabled={submitting}
+          accessibilityRole="button"
+          accessibilityLabel={submitLabel}
+          accessibilityState={{ disabled: submitting, busy: submitting }}>
+          {submitting ? (
+            <ActivityIndicator color={Colors.onDark} />
+          ) : (
+            <Text style={styles.submitText}>{submitLabel}</Text>
+          )}
         </Pressable>
 
-        <Pressable style={styles.switch} onPress={switchMode} accessibilityRole="button">
+        <Pressable
+          style={styles.switch}
+          onPress={switchMode}
+          disabled={submitting}
+          accessibilityRole="button">
           <Text style={styles.switchText}>
             {isSignUp ? 'I already have an account' : 'I need a new account'}
           </Text>

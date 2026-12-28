@@ -39,6 +39,7 @@ CartProvider
 └── Root Stack (src/app/_layout.tsx)
     ├── (tabs)             Home and Explore, native tab bar
     ├── signup             one form for signing up and signing in
+    ├── profile            the signed-in student
     ├── cart               every selected product, with totals
     └── category/[id]      one screen for every category; Home pushes the category id
 ```
@@ -97,6 +98,19 @@ the rows on every render. Storing them separately would let them drift away from
 The basket lives in memory only, so restarting the app empties it. It also keeps the price from the
 moment an item was added, even if the price changes in the database later. Cart actions never write
 to the database.
+
+## Accounts
+
+Browsing and the cart work without an account. The form calls Supabase Auth with `signUp` (the name
+goes into the user's metadata) or `signInWithPassword`. Passwords go only to Supabase Auth, never to
+our own tables, and are cleared from the form after success.
+
+A valid form is not proof of identity, and neither is a user object. Only a **session** from the
+server counts as signed in. If email confirmation is on, sign-up returns a user without a session, so
+the app asks the student to confirm their email and does not open the profile.
+
+For classroom testing, confirmation can be turned off in a development project under
+Authentication > Sign In / Providers > Email. Leave it on in production.
 
 ## Database
 
@@ -178,3 +192,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-14` | Cart screen: line totals, remove, clear with confirmation, empty state |
 | `assignment-15` | Double-tap navigation bug fixed, full shopping flow regression, cart documentation |
 | `assignment-16` | Sign-up / sign-in form with validation, not connected to a server yet |
+| `assignment-17` | Sign-up and sign-in through Supabase Auth, with pending, error and no-session handling |
