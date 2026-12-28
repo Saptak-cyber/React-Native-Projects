@@ -30,3 +30,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-1` | Static Home screen: header, location row, search box and "Shop by Category" section |
 | `assignment-2` | Controlled search with clear button and preview, reusable `CategoryCard`, data-driven grid |
 | `assignment-3` | Root Stack over native tabs, one dynamic `category/[id]` screen, not-found message |
+| `assignment-4` | Typed `Product` data linked by `categoryId`, reusable `ProductCard`, ADD placeholder alert |

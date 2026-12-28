@@ -36,3 +36,13 @@ Results observed while building each milestone. Unless a row says otherwise, tes
 | Back from that deep link | **Bug found and fixed:** the app closed because nothing was underneath. Setting `anchor: '(tabs)'` in the root layout puts Home below it |
 
 ![Category](evidence/a03-category.jpg) ![Unknown category](evidence/a03-not-found.jpg) ![Explore tab](evidence/a03-explore.jpg)
+
+## A4: products and reusable cards
+
+| Check | Observed |
+| --- | --- |
+| Data | 25 products across six categories (5, 4, 5, 3, 4, 4); no orphan `categoryId`, no duplicate id, every price a number |
+| Bottles opened | Only the three bottle products listed |
+| ADD on Matte Steel Bottle, then Wood-Grain Flask | Each alert names the tapped product |
+
+![Products](evidence/a04-products.jpg) ![ADD alert](evidence/a04-alert.jpg)
