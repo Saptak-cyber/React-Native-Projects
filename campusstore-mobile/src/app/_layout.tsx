@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { Colors } from '@/constants/theme';
+import { CartProvider } from '@/context/CartContext';
 
 // Keeps Home underneath a screen opened from a deep link, so Back does not close the app.
 export const unstable_settings = {
@@ -10,7 +11,7 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   return (
-    <>
+    <CartProvider>
       <StatusBar style="light" />
       <Stack
         screenOptions={{
@@ -20,6 +21,6 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Home' }} />
       </Stack>
-    </>
+    </CartProvider>
   );
 }

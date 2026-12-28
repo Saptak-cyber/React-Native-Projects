@@ -29,14 +29,16 @@ simulator.
 ```bash
 npm run typecheck
 npm run lint
+npm test                # Node 22.18 or newer; no extra test library
 ```
 
 ## How it fits together
 
 ```text
-Root Stack (src/app/_layout.tsx)
-├── (tabs)             Home and Explore, native tab bar
-└── category/[id]      one screen for every category; Home pushes the category id
+CartProvider
+└── Root Stack (src/app/_layout.tsx)
+    ├── (tabs)             Home and Explore, native tab bar
+    └── category/[id]      one screen for every category; Home pushes the category id
 ```
 
 ```text
@@ -44,9 +46,12 @@ src/
   app/          screens and layouts (Expo Router turns each file into a route)
   components/   CategoryCard, ProductCard, StatusMessage, tab bar
   constants/    colours
-  types/        Category and Product
+  context/      CartContext, the shared basket
+  types/        Category, Product and CartItem
+  utils/        basket rules as plain functions
 utils/          Supabase client
 database/       SQL files
+tests/          unit tests
 docs/           test log and screenshots
 ```
 
@@ -139,3 +144,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-8` | Read-only grants and RLS policies, Postman collection |
 | `assignment-9` | Home loads live categories, with loading, error, empty and missing-configuration states |
 | `assignment-10` | Category screen loads live products; local data removed; odd-count grid fixed |
+| `assignment-11` | Shared basket: `CartItem`, `CartProvider`, `useCart`; ADD works |

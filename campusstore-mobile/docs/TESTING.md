@@ -151,3 +151,19 @@ Photos are links to Unsplash. If one stops working or the phone is offline, the 
 coloured block in its place.
 
 ![Odd grid](evidence/a10-odd-grid.jpg) ![Empty category](evidence/a10-empty.jpg) ![Error](evidence/a10-error.jpg)
+
+## A11: shared cart
+
+Basket rules live in `src/utils/cart.ts` as plain functions, so `npm test` can check them without a
+phone.
+
+| Check | How | Observed |
+| --- | --- | --- |
+| ₹50 notebook added twice | Unit test | One row, count 2 |
+| Colour Pencil Set tapped twice quickly | Device | "In cart: 2" |
+| Same name, different id | Unit test | Two rows |
+| Adding does not edit the old basket | Unit test on a frozen basket | Passes |
+| Stationery, then Bottles, then Stationery | Device | "In cart" kept: 2, then 3 after adding a bottle, still 3 on return |
+| New start | Device | "In cart: 0", no context error |
+
+![Shared count](evidence/a11-shared-count.jpg)
