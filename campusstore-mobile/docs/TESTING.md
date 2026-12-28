@@ -113,3 +113,20 @@ The Postman collection was run from the command line with `newman` and the publi
 
 Privileges read back from Postgres: `anon` and `authenticated` both have SELECT = true and INSERT,
 UPDATE, DELETE = false on both tables. RLS is on, with one SELECT policy per table.
+
+## A9: live categories on Home
+
+| Check | Observed |
+| --- | --- |
+| No `.env` | "Supabase is not configured..." with a Try again button, no crash |
+| Configured | Six categories from the database |
+| Category renamed in the database, app reopened | New name shown with no source change (then renamed back) |
+| API unreachable | "Could not load categories. Check your connection and try again." |
+| Connection restored, Try again pressed | Categories load |
+| Read policy temporarily hiding every category | "The store is empty", which is different from the error |
+| Bottles opened | Its three products |
+
+Known limitation at this milestone: the category screen still reads local arrays. Their ids were
+changed to match the seeded rows (6 to 11), so they fit this database only. A10 removes them.
+
+![Live Home](evidence/a09-live-home.jpg) ![Missing configuration](evidence/a09-missing-config.jpg) ![Error](evidence/a09-error.jpg) ![Empty](evidence/a09-empty.jpg)

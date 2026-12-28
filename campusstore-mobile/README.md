@@ -7,8 +7,19 @@ campus wear. Built with Expo, React Native and TypeScript as one app that grows 
 
 ```bash
 npm install
+cp .env.example .env    # then fill in the two values, see below
 npx expo start
 ```
+
+The app needs a Supabase project. Create one, run the SQL files listed under [Database](#database),
+then copy two values from the project's API settings into `.env`:
+
+| Variable | Value |
+| --- | --- |
+| `EXPO_PUBLIC_SUPABASE_URL` | Project URL |
+| `EXPO_PUBLIC_SUPABASE_KEY` | Publishable key. Never the secret or service-role key |
+
+`.env` is ignored by Git. Restart Expo after changing it.
 
 Scan the QR code with Expo Go (SDK 58), or press `a` for an Android emulator or `i` for an iOS
 simulator.
@@ -33,7 +44,10 @@ src/
   app/          screens and layouts (Expo Router turns each file into a route)
   components/   CategoryCard, ProductCard, tab bar
   constants/    colours
-  data/         categories and products
+  data/         categories and products used by the category screen (removed in A10)
+  types/        Category
+utils/          Supabase client
+database/       SQL files
 docs/           test log and screenshots
 ```
 
@@ -112,3 +126,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-6` | `category` and `products` tables with keys, constraints and RLS. The app still uses local arrays |
 | `assignment-7` | Seed data and SQL query exercises |
 | `assignment-8` | Read-only grants and RLS policies, Postman collection |
+| `assignment-9` | Home loads live categories, with loading, error, empty and missing-configuration states |

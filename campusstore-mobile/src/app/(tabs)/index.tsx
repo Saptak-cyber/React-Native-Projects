@@ -1,15 +1,61 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CategoryCard from '@/components/CategoryCard';
+import StatusMessage from '@/components/StatusMessage';
 import { Colors } from '@/constants/theme';
-import { categories, type Category } from '@/data/categories';
+import type { Category } from '@/types/category';
+import { MISSING_CONFIG_MESSAGE, supabase } from '../../../utils/supabase';
+
+type Status = 'loading' | 'error' | 'ready';
 
 export default function HomeScreen() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [status, setStatus] = useState<Status>('loading');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [attempt, setAttempt] = useState(0);
+
+  // Runs once when Home mounts, and again each time "Try again" changes attempt.
+  useEffect(() => {
+    // Set to false on cleanup, so a late response cannot update an unmounted screen.
+    let active = true;
+
+    async function loadCategories() {
+      setStatus('loading');
+
+      if (!supabase) {
+        setErrorMessage(MISSING_CONFIG_MESSAGE);
+        setStatus('error');
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('category')
+        .select('id, name, image')
+        .order('id');
+
+      if (!active) return;
+
+      if (error) {
+        setErrorMessage('Could not load categories. Check your connection and try again.');
+        setStatus('error');
+        return;
+      }
+
+      setCategories(data.map((row) => ({ ...row, id: String(row.id) })));
+      setStatus('ready');
+    }
+
+    void loadCategories();
+
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
 
   const handleCategoryPress = (category: Category) => {
     router.push({
@@ -67,6 +113,24 @@ export default function HomeScreen() {
             Everything between your hostel room and the lecture hall: stationery, snacks, study
             gear, bottles and room essentials.
           </Text>
+
+          {status === 'loading' && <StatusMessage loading title="Loading categories..." />}
+
+          {status === 'error' && (
+            <StatusMessage
+              title="Something went wrong"
+              message={errorMessage}
+              actionLabel="Try again"
+              onAction={() => setAttempt((current) => current + 1)}
+            />
+          )}
+
+          {status === 'ready' && categories.length === 0 && (
+            <StatusMessage
+              title="The store is empty"
+              message="No categories have been added yet. Please check back soon."
+            />
+          )}
 
           <View style={styles.categoryGrid}>
             {categories.map((category) => (

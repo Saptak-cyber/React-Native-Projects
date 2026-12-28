@@ -13,7 +13,7 @@ export type Product = {
 export const products: Product[] = [
   {
     id: '1',
-    categoryId: '1',
+    categoryId: '6',
     name: 'Ruled Notebook',
     price: 50,
     quantity: '200 pages',
@@ -21,7 +21,7 @@ export const products: Product[] = [
   },
   {
     id: '2',
-    categoryId: '1',
+    categoryId: '6',
     name: 'Smooth Gel Pen',
     price: 30,
     quantity: '1 piece',
@@ -29,7 +29,7 @@ export const products: Product[] = [
   },
   {
     id: '3',
-    categoryId: '1',
+    categoryId: '6',
     name: 'Metal Ball Pen',
     price: 25,
     quantity: '1 piece',
@@ -37,7 +37,7 @@ export const products: Product[] = [
   },
   {
     id: '4',
-    categoryId: '1',
+    categoryId: '6',
     name: 'Colour Pencil Set',
     price: 80,
     quantity: '12 pencils',
@@ -45,7 +45,7 @@ export const products: Product[] = [
   },
   {
     id: '5',
-    categoryId: '1',
+    categoryId: '6',
     name: 'Craft Tape and Scissors Kit',
     price: 145,
     quantity: '1 kit',
@@ -53,7 +53,7 @@ export const products: Product[] = [
   },
   {
     id: '6',
-    categoryId: '2',
+    categoryId: '7',
     name: 'Masala Rice Crisps',
     price: 20,
     quantity: '60 g',
@@ -61,7 +61,7 @@ export const products: Product[] = [
   },
   {
     id: '7',
-    categoryId: '2',
+    categoryId: '7',
     name: 'Choc-Chip Cookies',
     price: 60,
     quantity: '6 pieces',
@@ -69,7 +69,7 @@ export const products: Product[] = [
   },
   {
     id: '8',
-    categoryId: '2',
+    categoryId: '7',
     name: 'Dark Chocolate Chunks',
     price: 95,
     quantity: '100 g',
@@ -77,7 +77,7 @@ export const products: Product[] = [
   },
   {
     id: '9',
-    categoryId: '2',
+    categoryId: '7',
     name: 'Vanilla Cupcake',
     price: 45,
     quantity: '1 piece',
@@ -85,7 +85,7 @@ export const products: Product[] = [
   },
   {
     id: '10',
-    categoryId: '3',
+    categoryId: '8',
     name: 'Over-Ear Headphones',
     price: 1299,
     quantity: '1 pair',
@@ -93,7 +93,7 @@ export const products: Product[] = [
   },
   {
     id: '11',
-    categoryId: '3',
+    categoryId: '8',
     name: 'Desk Calculator',
     price: 349,
     quantity: '1 unit',
@@ -101,7 +101,7 @@ export const products: Product[] = [
   },
   {
     id: '12',
-    categoryId: '3',
+    categoryId: '8',
     name: 'Laptop Backpack',
     price: 1499,
     quantity: '22 L',
@@ -109,7 +109,7 @@ export const products: Product[] = [
   },
   {
     id: '13',
-    categoryId: '3',
+    categoryId: '8',
     name: 'Wireless Mouse',
     price: 449,
     quantity: '1 unit',
@@ -117,7 +117,7 @@ export const products: Product[] = [
   },
   {
     id: '14',
-    categoryId: '3',
+    categoryId: '8',
     name: 'Compact Keyboard',
     price: 1899,
     quantity: '75% layout',
@@ -125,7 +125,7 @@ export const products: Product[] = [
   },
   {
     id: '15',
-    categoryId: '4',
+    categoryId: '9',
     name: 'Matte Steel Bottle',
     price: 599,
     quantity: '750 ml',
@@ -133,7 +133,7 @@ export const products: Product[] = [
   },
   {
     id: '16',
-    categoryId: '4',
+    categoryId: '9',
     name: 'Wood-Grain Flask',
     price: 749,
     quantity: '500 ml',
@@ -141,7 +141,7 @@ export const products: Product[] = [
   },
   {
     id: '17',
-    categoryId: '4',
+    categoryId: '9',
     name: 'Gym Shaker',
     price: 299,
     quantity: '600 ml',
@@ -149,7 +149,7 @@ export const products: Product[] = [
   },
   {
     id: '18',
-    categoryId: '5',
+    categoryId: '10',
     name: 'Study Desk Lamp',
     price: 899,
     quantity: '1 unit',
@@ -157,7 +157,7 @@ export const products: Product[] = [
   },
   {
     id: '19',
-    categoryId: '5',
+    categoryId: '10',
     name: 'Soft Hostel Pillow',
     price: 399,
     quantity: '40 x 60 cm',
@@ -165,7 +165,7 @@ export const products: Product[] = [
   },
   {
     id: '20',
-    categoryId: '5',
+    categoryId: '10',
     name: 'Silent Wall Clock',
     price: 449,
     quantity: '30 cm',
@@ -173,7 +173,7 @@ export const products: Product[] = [
   },
   {
     id: '21',
-    categoryId: '5',
+    categoryId: '10',
     name: 'Desk Succulent',
     price: 149,
     quantity: '1 pot',
@@ -181,7 +181,7 @@ export const products: Product[] = [
   },
   {
     id: '22',
-    categoryId: '6',
+    categoryId: '11',
     name: 'Grey Campus Hoodie',
     price: 999,
     quantity: 'Size M',
@@ -189,7 +189,7 @@ export const products: Product[] = [
   },
   {
     id: '23',
-    categoryId: '6',
+    categoryId: '11',
     name: 'Plain White Tee',
     price: 349,
     quantity: 'Size M',
@@ -197,7 +197,7 @@ export const products: Product[] = [
   },
   {
     id: '24',
-    categoryId: '6',
+    categoryId: '11',
     name: 'Trucker Cap',
     price: 249,
     quantity: 'Free size',
@@ -205,7 +205,7 @@ export const products: Product[] = [
   },
   {
     id: '25',
-    categoryId: '6',
+    categoryId: '11',
     name: 'Everyday Tote',
     price: 199,
     quantity: '10 L',
