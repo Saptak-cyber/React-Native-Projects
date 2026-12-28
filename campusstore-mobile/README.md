@@ -38,6 +38,7 @@ npm test                # Node 22.18 or newer; no extra test library
 CartProvider
 └── Root Stack (src/app/_layout.tsx)
     ├── (tabs)             Home and Explore, native tab bar
+    ├── signup             one form for signing up and signing in
     ├── cart               every selected product, with totals
     └── category/[id]      one screen for every category; Home pushes the category id
 ```
@@ -49,7 +50,7 @@ src/
   constants/    colours
   context/      CartContext, the shared basket
   types/        Category, Product and CartItem
-  utils/        basket rules as plain functions
+  utils/        basket rules and form validation as plain functions
 utils/          Supabase client
 database/       SQL files
 tests/          unit tests
@@ -176,3 +177,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-13` | Cart bar with derived item count and total, `/cart` route |
 | `assignment-14` | Cart screen: line totals, remove, clear with confirmation, empty state |
 | `assignment-15` | Double-tap navigation bug fixed, full shopping flow regression, cart documentation |
+| `assignment-16` | Sign-up / sign-in form with validation, not connected to a server yet |

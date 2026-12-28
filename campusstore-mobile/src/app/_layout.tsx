@@ -23,6 +23,7 @@ export default function RootLayout() {
         {/* Singular: a quick double tap must not stack two copies, which makes Back look broken. */}
         <Stack.Screen name="category/[id]" dangerouslySingular />
         <Stack.Screen name="cart" dangerouslySingular />
+        <Stack.Screen name="signup" dangerouslySingular />
       </Stack>
     </CartProvider>
   );

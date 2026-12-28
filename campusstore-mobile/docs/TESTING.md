@@ -224,3 +224,22 @@ the root layout, which keeps one copy of each.
 | Text at 130% on a 320 dp wide phone, count of 10 | Selector and total wrap onto their own lines, nothing overlaps |
 
 ![Category](evidence/a15-category.jpg) ![Cart](evidence/a15-cart.jpg)
+
+## A16: account form
+
+**Bug found and fixed.** With the keyboard open there was a large blank gap under the form. The live
+bottom safe-area inset grew from 24 to 259 when the keyboard opened, on top of the space
+`KeyboardAvoidingView` had already made. The form now uses the inset measured at startup.
+
+| Check | How | Observed |
+| --- | --- | --- |
+| Blank form | Device | "Enter your full name." |
+| `not-an-email`, and seven other bad addresses | Device, unit test | Blocked |
+| 7 characters / 8 characters | Unit test | Blocked / allowed |
+| Different confirmation, including one trailing space | Unit test | Blocked; passwords are never trimmed |
+| Switch to sign-in after an error | Device | Error and both passwords cleared, email kept; no name or confirmation field |
+| Password fields | Device | Masked |
+| Valid sign-in form | Device | Neutral notice that accounts are not connected; not signed in |
+| 320 dp wide phone, keyboard open | Device | Form scrolls until the submit button is above the keyboard; pressing it works |
+
+![Account entry on Home](evidence/a16-account-entry.jpg) ![Validation error](evidence/a16-error.jpg) ![Sign in](evidence/a16-sign-in.jpg) ![Small phone, keyboard open](evidence/a16-keyboard-small.jpg)

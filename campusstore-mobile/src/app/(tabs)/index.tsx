@@ -68,8 +68,19 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
       <View style={styles.header}>
-        <Text style={styles.brand}>CampusStore</Text>
-        <Text style={styles.tagline}>Ready for your next class</Text>
+        <View style={styles.topRow}>
+          <View style={styles.brandBlock}>
+            <Text style={styles.brand}>CampusStore</Text>
+            <Text style={styles.tagline}>Ready for your next class</Text>
+          </View>
+          <Pressable
+            style={({ pressed }) => [styles.accountButton, pressed && styles.pressed]}
+            onPress={() => router.push('/signup')}
+            accessibilityRole="button"
+            accessibilityLabel="Account">
+            <Text style={styles.accountIcon}>👤</Text>
+          </Pressable>
+        </View>
 
         <View style={styles.locationRow}>
           <Text style={styles.locationIcon}>📍</Text>
@@ -158,6 +169,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 12,
     paddingBottom: 20,
+  },
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  brandBlock: {
+    flex: 1,
+  },
+  accountButton: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 22,
+    backgroundColor: Colors.card,
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+  accountIcon: {
+    fontSize: 20,
   },
   brand: {
     fontSize: 28,
