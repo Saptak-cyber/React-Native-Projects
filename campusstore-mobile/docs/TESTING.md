@@ -46,3 +46,16 @@ Results observed while building each milestone. Unless a row says otherwise, tes
 | ADD on Matte Steel Bottle, then Wood-Grain Flask | Each alert names the tapped product |
 
 ![Products](evidence/a04-products.jpg) ![ADD alert](evidence/a04-alert.jpg)
+
+## A5: two-column FlatList
+
+| Check | Observed |
+| --- | --- |
+| Snacks | Header says "4 products", two equal cards per row |
+| Bottles | Header says "3 products"; the third card stretches across the row, which A10 fixes |
+| Valid category with no products (temporary "Test Shelf" entry, removed afterwards) | "Nothing on this shelf yet" with a count of 0 |
+| Unknown id 999 | A different screen: "Category not found" |
+| ADD on Gym Shaker | Alert names Gym Shaker; still no cart |
+| Search preview, tabs, Back | Unchanged from A2 and A3 |
+
+![Even grid](evidence/a05-grid-even.jpg) ![Odd grid](evidence/a05-grid.jpg) ![Empty](evidence/a05-empty.jpg) ![Not found](evidence/a05-not-found.jpg)

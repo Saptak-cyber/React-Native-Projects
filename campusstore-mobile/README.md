@@ -20,6 +20,26 @@ npm run typecheck
 npm run lint
 ```
 
+## How it fits together
+
+```text
+Root Stack (src/app/_layout.tsx)
+├── (tabs)             Home and Explore, native tab bar
+└── category/[id]      one screen for every category; Home pushes the category id
+```
+
+```text
+src/
+  app/          screens and layouts (Expo Router turns each file into a route)
+  components/   CategoryCard, ProductCard, tab bar
+  constants/    colours
+  data/         categories and products
+docs/           test log and screenshots
+```
+
+A `Product` points at its `Category` through `categoryId`. The category screen uses `find` to get the
+one matching category and `filter` to get all of its products.
+
 ## Milestones
 
 Each milestone is a commit with a matching tag (`assignment-1`, `assignment-2`, ...). What was
@@ -31,3 +51,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-2` | Controlled search with clear button and preview, reusable `CategoryCard`, data-driven grid |
 | `assignment-3` | Root Stack over native tabs, one dynamic `category/[id]` screen, not-found message |
 | `assignment-4` | Typed `Product` data linked by `categoryId`, reusable `ProductCard`, ADD placeholder alert |
+| `assignment-5` | Two-column `FlatList`, product count header, separate empty and not-found screens |
