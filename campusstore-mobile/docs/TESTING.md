@@ -271,3 +271,25 @@ All accounts are made-up addresses on the local stack.
 | Account created without a name | "CampusStore student", initials CS |
 
 ![Profile](evidence/a18-profile.jpg) ![Offline](evidence/a18-offline.jpg) ![Session ended](evidence/a18-session-ended.jpg) ![No name](evidence/a18-no-name.jpg)
+
+## A19: staying signed in and logging out
+
+**Gap found and fixed.** Emptying the cart only on the `SIGNED_OUT` event missed two cases: a session
+revoked by the server, and a second student signing in without the first logging out. The cart is now
+emptied whenever the signed-in user id changes.
+
+| Check | Observed |
+| --- | --- |
+| App force-stopped and reopened on Profile | Still signed in |
+| Guest cart, then sign in | Cart kept |
+| Log out, tapped twice | Sign-in form; cart empty |
+| Back after logout | Home, no private details |
+| Deep link to `/profile` after logout | Form, no private details |
+| Second account signs in | Only the second name and email shown |
+| Second account signs in while the first is still signed in | New identity shown, first cart gone |
+| Session deleted on the server, then Profile opened | "Your session has ended"; cart empty |
+| Log out with the API unreachable | Signed out on this phone; Profile stays closed |
+| Log out fails and the session remains | "Could not log out, so you are still signed in." Local logout does not normally fail this way, so this was forced with a temporary code change (`scope: 'global'` with the API stopped) |
+| App sent to the background and brought back | Works. Token refresh after the one-hour expiry was not waited for |
+
+![Log out](evidence/a19-profile-logout.jpg) ![After logout](evidence/a19-after-logout.jpg) ![Second account](evidence/a19-second-account.jpg) ![Failed logout](evidence/a19-logout-failed.jpg)

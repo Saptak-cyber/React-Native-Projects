@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { Colors } from '@/constants/theme';
+import AuthLifecycle from '@/components/AuthLifecycle';
 import { CartProvider } from '@/context/CartContext';
 
 // Keeps Home underneath a screen opened from a deep link, so Back does not close the app.
@@ -13,6 +14,7 @@ export default function RootLayout() {
   return (
     <CartProvider>
       <StatusBar style="light" />
+      <AuthLifecycle />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: Colors.ink },

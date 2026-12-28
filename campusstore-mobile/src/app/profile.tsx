@@ -1,7 +1,7 @@
 import { isAuthRetryableFetchError, type User } from '@supabase/supabase-js';
-import { Stack, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Stack, useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import StatusMessage from '@/components/StatusMessage';
 import { Colors } from '@/constants/theme';
@@ -20,8 +20,11 @@ export default function ProfileScreen() {
   const router = useRouter();
   const [state, setState] = useState<ProfileState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
 
-  useEffect(() => {
+  // Runs every time the screen comes into view, so returning with Back or a deep link is re-checked.
+  const checkSession = useCallback(() => {
     // Set to false on cleanup, so a late response cannot update a screen that has gone away.
     let active = true;
 
@@ -54,7 +57,13 @@ export default function ProfileScreen() {
       if (!active) return;
 
       if (userError) {
-        setState({ status: isAuthRetryableFetchError(userError) ? 'offline' : 'session-invalid' });
+        if (isAuthRetryableFetchError(userError)) {
+          setState({ status: 'offline' });
+          return;
+        }
+        // The server refused this session, so remove it from the phone too.
+        setState({ status: 'session-invalid' });
+        await supabase.auth.signOut({ scope: 'local' });
         return;
       }
 
@@ -66,7 +75,34 @@ export default function ProfileScreen() {
     return () => {
       active = false;
     };
+    // attempt is listed so that "Try again" runs the check again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router, attempt]);
+
+  useFocusEffect(checkSession);
+
+  const handleLogout = async () => {
+    if (!supabase || loggingOut) return;
+
+    setLoggingOut(true);
+    setLogoutError('');
+
+    // 'local' signs out this device only. AuthLifecycle empties the cart when the session goes.
+    await supabase.auth.signOut({ scope: 'local' });
+
+    // Offline, signOut removes the session here but still returns an error because the server was not
+    // told. What matters to the person holding the phone is whether a session is left, so check that.
+    const { data } = await supabase.auth.getSession();
+
+    setLoggingOut(false);
+    if (data.session) {
+      setLogoutError('Could not log out, so you are still signed in. Please try again.');
+      return;
+    }
+
+    setState({ status: 'loading' });
+    router.replace({ pathname: '/signup', params: { mode: 'sign-in' } });
+  };
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -104,6 +140,30 @@ export default function ProfileScreen() {
         accessibilityRole="button">
         <Text style={styles.homeText}>Back to Home</Text>
       </Pressable>
+
+      {state.status === 'ready' && (
+        <Pressable
+          style={({ pressed }) => [
+            styles.logoutButton,
+            (pressed || loggingOut) && styles.pressed,
+          ]}
+          onPress={handleLogout}
+          disabled={loggingOut}
+          accessibilityRole="button"
+          accessibilityLabel="Log out"
+          accessibilityState={{ disabled: loggingOut, busy: loggingOut }}>
+          {loggingOut ? (
+            <ActivityIndicator color={Colors.accent} />
+          ) : (
+            <Text style={styles.logoutText}>Log out</Text>
+          )}
+        </Pressable>
+      )}
+      {logoutError !== '' && (
+        <Text style={styles.logoutError} accessibilityRole="alert">
+          {logoutError}
+        </Text>
+      )}
     </ScrollView>
   );
 }
@@ -204,5 +264,25 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: Colors.onDark,
+  },
+  logoutButton: {
+    minHeight: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: Colors.accent,
+    borderRadius: 12,
+  },
+  logoutText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: Colors.accent,
+  },
+  logoutError: {
+    padding: 12,
+    borderRadius: 10,
+    fontSize: 14,
+    color: Colors.accent,
+    backgroundColor: Colors.accentSoft,
   },
 });

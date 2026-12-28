@@ -47,7 +47,7 @@ CartProvider
 ```text
 src/
   app/          screens and layouts (Expo Router turns each file into a route)
-  components/   cards, cart bar, quantity selector, status messages, tab bar
+  components/   cards, cart bar, quantity selector, status messages, AuthLifecycle, tab bar
   constants/    colours
   context/      CartContext, the shared basket
   types/        Category, Product and CartItem
@@ -116,6 +116,20 @@ or a session that was revoked. Details are drawn only after both succeed.
 This guard is for convenience, not security. Someone could change the app on their own phone, so the
 real protection is on the server, in the grants and row policies. The name shown comes from
 `user_metadata`, which users can edit, so it must never decide what someone is allowed to do.
+
+**Staying signed in.** On a phone, the Supabase client keeps the session in AsyncStorage, so it
+survives closing the app. Tokens are refreshed only while the app is in front (`AuthLifecycle`). The
+app never stores its own "is logged in" flag.
+
+**Logging out** ends the session on this phone only. It also works offline: the session is removed
+from the phone even if the server cannot be told.
+
+**Session and cart are different.** The session is saved; the cart is not. The cart is emptied when a
+signed-in student logs out, is signed out by the server, or a different student signs in. A guest's
+cart is kept when they sign in.
+
+AsyncStorage is not encrypted. That is fine for this classroom project, but a production app should
+protect stored tokens, for example with the device's secure storage.
 
 For classroom testing, confirmation can be turned off in a development project under
 Authentication > Sign In / Providers > Email. Leave it on in production.
@@ -202,3 +216,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-16` | Sign-up / sign-in form with validation, not connected to a server yet |
 | `assignment-17` | Sign-up and sign-in through Supabase Auth, with pending, error and no-session handling |
 | `assignment-18` | Profile screen guarded by session and server checks |
+| `assignment-19` | Saved session, token refresh lifecycle, logout, cart isolation between accounts |
