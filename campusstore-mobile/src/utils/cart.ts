@@ -24,3 +24,16 @@ export function decrementItem(items: CartItem[], productId: string): CartItem[] 
 export function countOf(items: CartItem[], productId: string): number {
   return items.find((item) => item.product.id === productId)?.count ?? 0;
 }
+
+/** Units, not rows: two notebooks and a pen are 3 items. */
+export function totalItemsOf(items: CartItem[]): number {
+  return items.reduce((total, item) => total + item.count, 0);
+}
+
+export function totalAmountOf(items: CartItem[]): number {
+  return items.reduce((total, item) => total + item.product.price * item.count, 0);
+}
+
+export function formatRupees(amount: number): string {
+  return `₹${amount.toFixed(2)}`;
+}

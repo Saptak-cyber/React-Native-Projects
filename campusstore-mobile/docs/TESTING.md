@@ -178,3 +178,16 @@ phone.
 | Open another category and come back | Device | Selector still shows 6 |
 
 ![Selector](evidence/a12-selector.jpg) ![After fast taps](evidence/a12-rapid.jpg)
+
+## A13: floating cart bar
+
+| Check | How | Observed |
+| --- | --- | --- |
+| Two ₹50 notebooks and one ₹30 pen | Unit test and device | 3 items, ₹130.00 |
+| One notebook removed | Unit test and device | 2 items, ₹80.00 |
+| All units removed | Device | Bar disappears at once |
+| Same basket from Home and the category screen | Device | Both show 2 items, ₹80.00 |
+| View Cart, then Back | Device | Opens `/cart`; basket unchanged |
+| Last product and last category card | Device | Both can be scrolled fully into view above the bar |
+
+![Bar on a category](evidence/a13-bar-category.jpg) ![Bar on Home](evidence/a13-bar-home.jpg)

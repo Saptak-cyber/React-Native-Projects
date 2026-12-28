@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import FloatingCartBar from '@/components/FloatingCartBar';
 import ProductCard from '@/components/ProductCard';
 import StatusMessage from '@/components/StatusMessage';
 import { Colors } from '@/constants/theme';
-import { useCart } from '@/context/CartContext';
 import type { Category } from '@/types/category';
 import type { Product } from '@/types/product';
 import { MISSING_CONFIG_MESSAGE, supabase } from '../../../utils/supabase';
@@ -18,7 +18,6 @@ type GridCell = { key: string; product: Product | null };
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { cartItems } = useCart();
   const [status, setStatus] = useState<Status>('loading');
   const [errorMessage, setErrorMessage] = useState('');
   const [category, setCategory] = useState<Category | null>(null);
@@ -132,10 +131,6 @@ export default function CategoryScreen() {
               <Text style={styles.count}>
                 {products.length} {products.length === 1 ? 'product' : 'products'}
               </Text>
-              {/* Temporary check for A11, replaced by the cart bar in A13. */}
-              <Text style={styles.count}>
-                In cart: {cartItems.reduce((total, item) => total + item.count, 0)}
-              </Text>
             </View>
           }
           ListEmptyComponent={
@@ -146,6 +141,8 @@ export default function CategoryScreen() {
           }
         />
       )}
+
+      <FloatingCartBar />
     </SafeAreaView>
   );
 }

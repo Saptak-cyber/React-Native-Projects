@@ -2,13 +2,15 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 
 import type { CartItem } from '@/types/cart';
 import type { Product } from '@/types/product';
-import { addItem, countOf, decrementItem } from '@/utils/cart';
+import { addItem, countOf, decrementItem, totalAmountOf, totalItemsOf } from '@/utils/cart';
 
 type CartContextValue = {
   cartItems: CartItem[];
   addToCart: (product: Product) => void;
   decrementQuantity: (productId: string) => void;
   getProductCount: (productId: string) => number;
+  totalItems: number;
+  totalAmount: number;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -25,8 +27,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const getProductCount = (productId: string) => countOf(cartItems, productId);
 
+  // Worked out from the rows on every render, so they can never disagree with the basket.
+  const totalItems = totalItemsOf(cartItems);
+  const totalAmount = totalAmountOf(cartItems);
+
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, decrementQuantity, getProductCount }}>
+    <CartContext.Provider
+      value={{
+        cartItems,
+        addToCart,
+        decrementQuantity,
+        getProductCount,
+        totalItems,
+        totalAmount,
+      }}>
       {children}
     </CartContext.Provider>
   );
