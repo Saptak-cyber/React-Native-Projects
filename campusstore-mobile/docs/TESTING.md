@@ -258,3 +258,16 @@ All accounts are made-up addresses on the local stack.
 | Sign in before confirming | "Confirm your email address first, then sign in." |
 
 ![Wrong details](evidence/a17-wrong-password.jpg) ![Offline](evidence/a17-offline.jpg) ![Signed in](evidence/a17-signed-in.jpg) ![No session](evidence/a17-no-session.jpg)
+
+## A18: profile
+
+| Check | Observed |
+| --- | --- |
+| Guest taps the account button | Sign-up form; no profile details shown |
+| Signed in | That account's name, email, initials (TS) and creation date |
+| API unreachable | "Could not reach the server"; name and email not on screen |
+| API back, Try again | Profile loads |
+| Account deleted on the server while signed in | "Your session has ended"; name and email not on screen; Sign in opens the form in sign-in mode |
+| Account created without a name | "CampusStore student", initials CS |
+
+![Profile](evidence/a18-profile.jpg) ![Offline](evidence/a18-offline.jpg) ![Session ended](evidence/a18-session-ended.jpg) ![No name](evidence/a18-no-name.jpg)

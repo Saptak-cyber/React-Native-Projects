@@ -51,7 +51,7 @@ src/
   constants/    colours
   context/      CartContext, the shared basket
   types/        Category, Product and CartItem
-  utils/        basket rules and form validation as plain functions
+  utils/        basket, form and profile rules as plain functions
 utils/          Supabase client
 database/       SQL files
 tests/          unit tests
@@ -108,6 +108,14 @@ our own tables, and are cleared from the form after success.
 A valid form is not proof of identity, and neither is a user object. Only a **session** from the
 server counts as signed in. If email confirmation is on, sign-up returns a user without a session, so
 the app asks the student to confirm their email and does not open the profile.
+
+Opening Profile runs two checks. `getSession` reads what is stored on the phone; with no session the
+student goes to the form. `getUser` then asks the server, which catches an account that was deleted
+or a session that was revoked. Details are drawn only after both succeed.
+
+This guard is for convenience, not security. Someone could change the app on their own phone, so the
+real protection is on the server, in the grants and row policies. The name shown comes from
+`user_metadata`, which users can edit, so it must never decide what someone is allowed to do.
 
 For classroom testing, confirmation can be turned off in a development project under
 Authentication > Sign In / Providers > Email. Leave it on in production.
@@ -193,3 +201,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-15` | Double-tap navigation bug fixed, full shopping flow regression, cart documentation |
 | `assignment-16` | Sign-up / sign-in form with validation, not connected to a server yet |
 | `assignment-17` | Sign-up and sign-in through Supabase Auth, with pending, error and no-session handling |
+| `assignment-18` | Profile screen guarded by session and server checks |

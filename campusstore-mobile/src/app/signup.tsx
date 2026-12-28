@@ -1,5 +1,5 @@
 import { isAuthRetryableFetchError, type AuthError } from '@supabase/supabase-js';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useRef, useState } from 'react';
 import {
@@ -44,7 +44,9 @@ const BOTTOM_INSET = initialWindowMetrics?.insets.bottom ?? 0;
 export default function SignupScreen() {
   const router = useRouter();
   const headerHeight = useHeaderHeight();
-  const [mode, setMode] = useState<AuthMode>('sign-up');
+  // Screens that already know the student has an account open this with ?mode=sign-in.
+  const params = useLocalSearchParams<{ mode?: AuthMode }>();
+  const [mode, setMode] = useState<AuthMode>(params.mode === 'sign-in' ? 'sign-in' : 'sign-up');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

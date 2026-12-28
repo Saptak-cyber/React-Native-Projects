@@ -24,6 +24,7 @@ export default function RootLayout() {
         <Stack.Screen name="category/[id]" dangerouslySingular />
         <Stack.Screen name="cart" dangerouslySingular />
         <Stack.Screen name="signup" dangerouslySingular />
+        <Stack.Screen name="profile" dangerouslySingular />
       </Stack>
     </CartProvider>
   );
