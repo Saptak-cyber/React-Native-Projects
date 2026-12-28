@@ -130,3 +130,24 @@ Known limitation at this milestone: the category screen still reads local arrays
 changed to match the seeded rows (6 to 11), so they fit this database only. A10 removes them.
 
 ![Live Home](evidence/a09-live-home.jpg) ![Missing configuration](evidence/a09-missing-config.jpg) ![Error](evidence/a09-error.jpg) ![Empty](evidence/a09-empty.jpg)
+
+## A10: live products
+
+"API unreachable" from here on means the local API gateway was stopped while the app was running.
+
+| Check | Observed |
+| --- | --- |
+| Bottles (3), then Snacks (4) | Each shows only its own products; the count is right and excludes the spacer cell |
+| Odd count | The third card keeps the same width as the others |
+| Price changed ₹20 to ₹22 and a product inserted, category reopened | "5 products", ₹22 and the new product shown, no source change (then undone) |
+| Temporary category with no products (removed afterwards) | "Nothing on this shelf yet", 0 products |
+| `/category/999` | "Category not found" |
+| `/category/abc` | "Category not found"; the id is checked first because Postgres rejects non-numbers |
+| API unreachable | "Could not load this category..." |
+| API back, Try again pressed | Products load |
+| ADD | Alert names the tapped product; no cart yet |
+
+Photos are links to Unsplash. If one stops working or the phone is offline, the card shows a plain
+coloured block in its place.
+
+![Odd grid](evidence/a10-odd-grid.jpg) ![Empty category](evidence/a10-empty.jpg) ![Error](evidence/a10-error.jpg)

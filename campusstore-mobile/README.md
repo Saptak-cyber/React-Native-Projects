@@ -42,17 +42,28 @@ Root Stack (src/app/_layout.tsx)
 ```text
 src/
   app/          screens and layouts (Expo Router turns each file into a route)
-  components/   CategoryCard, ProductCard, tab bar
+  components/   CategoryCard, ProductCard, StatusMessage, tab bar
   constants/    colours
-  data/         categories and products used by the category screen (removed in A10)
-  types/        Category
+  types/        Category and Product
 utils/          Supabase client
 database/       SQL files
 docs/           test log and screenshots
 ```
 
-A `Product` points at its `Category` through `categoryId`. The category screen uses `find` to get the
-one matching category and `filter` to get all of its products.
+All categories and products come from Supabase; nothing is bundled with the app. Home loads the
+categories. The category screen reads the id from the route and asks for that category
+(`maybeSingle`) and its products (`eq('category_id', id)`) at the same time with `Promise.all`. It
+loads again whenever the id changes, and ignores a reply that arrives after the screen has moved on.
+
+Database ids are numbers and route params are strings, so ids are converted to strings as soon as
+they arrive.
+
+| What happened | What the shopper sees |
+| --- | --- |
+| Request in progress | Spinner |
+| Request failed, or `.env` missing | Message with Try again |
+| Category exists, no products | "Nothing on this shelf yet" |
+| No category with that id | "Category not found" |
 
 ## Database
 
@@ -127,3 +138,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-7` | Seed data and SQL query exercises |
 | `assignment-8` | Read-only grants and RLS policies, Postman collection |
 | `assignment-9` | Home loads live categories, with loading, error, empty and missing-configuration states |
+| `assignment-10` | Category screen loads live products; local data removed; odd-count grid fixed |
