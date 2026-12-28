@@ -59,3 +59,23 @@ Results observed while building each milestone. Unless a row says otherwise, tes
 | Search preview, tabs, Back | Unchanged from A2 and A3 |
 
 ![Even grid](evidence/a05-grid-even.jpg) ![Odd grid](evidence/a05-grid.jpg) ![Empty](evidence/a05-empty.jpg) ![Not found](evidence/a05-not-found.jpg)
+
+## Backend test setup (A6 onwards)
+
+Everything from here ran against a **local Supabase stack** started with the Supabase CLI: the same
+PostgreSQL, Data API and Auth servers as a hosted project, on this machine. A hosted project has not
+been tested, and there are no Supabase dashboard screenshots.
+
+## A6: schema
+
+Bad writes were tried inside one transaction that was rolled back at the end.
+
+| Attempt | Observed |
+| --- | --- |
+| Insert a category without an id | Id generated |
+| Second category with the same name | Rejected: `category_name_key` |
+| Category with no name, or no image | Rejected: not-null constraint |
+| Product priced -1 | Rejected: `products_price_check` |
+| Product in category 999999 | Rejected: `products_category_id_fkey` |
+| Product with no category | Rejected: not-null constraint |
+| Delete a category that has a product | Rejected: `products_category_id_fkey` |
