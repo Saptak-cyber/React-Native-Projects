@@ -24,3 +24,15 @@ Results observed while building each milestone. Unless a row says otherwise, tes
 | Each of the six cards tapped | Alert names the tapped category every time |
 
 ![Category grid](evidence/a02-grid.jpg) ![Search preview](evidence/a02-search.jpg) ![Alert](evidence/a02-alert.jpg)
+
+## A3: Stack, tabs and the dynamic category route
+
+| Check | Observed |
+| --- | --- |
+| Each of the six categories opened | Header title and heading match the tapped card |
+| Android Back and header Back | Both return to Home |
+| Tabs | Home and Explore switch; the tab bar is hidden on the category screen |
+| `/category/999` opened cold by deep link | "Category not found", no crash |
+| Back from that deep link | **Bug found and fixed:** the app closed because nothing was underneath. Setting `anchor: '(tabs)'` in the root layout puts Home below it |
+
+![Category](evidence/a03-category.jpg) ![Unknown category](evidence/a03-not-found.jpg) ![Explore tab](evidence/a03-explore.jpg)
