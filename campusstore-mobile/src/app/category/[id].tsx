@@ -18,7 +18,7 @@ type GridCell = { key: string; product: Product | null };
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { addToCart, cartItems } = useCart();
+  const { cartItems } = useCart();
   const [status, setStatus] = useState<Status>('loading');
   const [errorMessage, setErrorMessage] = useState('');
   const [category, setCategory] = useState<Category | null>(null);
@@ -120,7 +120,7 @@ export default function CategoryScreen() {
           keyExtractor={(cell) => cell.key}
           renderItem={({ item }) => (
             <View style={styles.cell}>
-              {item.product && <ProductCard product={item.product} onAdd={addToCart} />}
+              {item.product && <ProductCard product={item.product} />}
             </View>
           )}
           numColumns={2}

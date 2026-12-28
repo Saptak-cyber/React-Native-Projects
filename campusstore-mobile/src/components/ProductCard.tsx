@@ -1,14 +1,18 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import QuantitySelector from '@/components/QuantitySelector';
 import { Colors } from '@/constants/theme';
+import { useCart } from '@/context/CartContext';
 import type { Product } from '@/types/product';
 
 type ProductCardProps = {
   product: Product;
-  onAdd: (product: Product) => void;
 };
 
-export default function ProductCard({ product, onAdd }: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
+  const { addToCart, decrementQuantity, getProductCount } = useCart();
+  const count = getProductCount(product.id);
+
   return (
     <View style={styles.card}>
       <Image
@@ -23,13 +27,22 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
 
       <View style={styles.bottomRow}>
         <Text style={styles.price}>₹{product.price}</Text>
-        <Pressable
-          style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}
-          onPress={() => onAdd(product)}
-          accessibilityRole="button"
-          accessibilityLabel={`Add ${product.name}`}>
-          <Text style={styles.addText}>ADD</Text>
-        </Pressable>
+        {count === 0 ? (
+          <Pressable
+            style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}
+            onPress={() => addToCart(product)}
+            accessibilityRole="button"
+            accessibilityLabel={`Add ${product.name}`}>
+            <Text style={styles.addText}>ADD</Text>
+          </Pressable>
+        ) : (
+          <QuantitySelector
+            name={product.name}
+            count={count}
+            onDecrease={() => decrementQuantity(product.id)}
+            onIncrease={() => addToCart(product)}
+          />
+        )}
       </View>
     </View>
   );

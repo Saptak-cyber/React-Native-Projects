@@ -167,3 +167,14 @@ phone.
 | New start | Device | "In cart: 0", no context error |
 
 ![Shared count](evidence/a11-shared-count.jpg)
+
+## A12: quantity selector
+
+| Check | How | Observed |
+| --- | --- | --- |
+| ADD, plus, minus, minus | Device | ADD, 1, 2, 1, ADD |
+| ADD then five fast taps on plus | Device | Count 6 |
+| Decrease an unknown id | Unit test | Basket unchanged |
+| Open another category and come back | Device | Selector still shows 6 |
+
+![Selector](evidence/a12-selector.jpg) ![After fast taps](evidence/a12-rapid.jpg)

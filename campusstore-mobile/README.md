@@ -145,3 +145,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-9` | Home loads live categories, with loading, error, empty and missing-configuration states |
 | `assignment-10` | Category screen loads live products; local data removed; odd-count grid fixed |
 | `assignment-11` | Shared basket: `CartItem`, `CartProvider`, `useCart`; ADD works |
+| `assignment-12` | ADD becomes a minus / count / plus selector, driven by the shared count |

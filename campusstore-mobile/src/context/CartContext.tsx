@@ -2,11 +2,12 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 
 import type { CartItem } from '@/types/cart';
 import type { Product } from '@/types/product';
-import { addItem, countOf } from '@/utils/cart';
+import { addItem, countOf, decrementItem } from '@/utils/cart';
 
 type CartContextValue = {
   cartItems: CartItem[];
   addToCart: (product: Product) => void;
+  decrementQuantity: (productId: string) => void;
   getProductCount: (productId: string) => number;
 };
 
@@ -19,10 +20,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Functional updates always start from the latest basket, even when taps come quickly.
   const addToCart = (product: Product) => setCartItems((items) => addItem(items, product));
 
+  const decrementQuantity = (productId: string) =>
+    setCartItems((items) => decrementItem(items, productId));
+
   const getProductCount = (productId: string) => countOf(cartItems, productId);
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, getProductCount }}>
+    <CartContext.Provider value={{ cartItems, addToCart, decrementQuantity, getProductCount }}>
       {children}
     </CartContext.Provider>
   );
