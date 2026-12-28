@@ -1,7 +1,16 @@
 # CampusStore
 
 A mobile store for campus essentials: stationery, snacks, study gear, bottles, room essentials and
-campus wear. Built with Expo, React Native and TypeScript as one app that grows over 20 assignments.
+campus wear. Anyone can browse the live catalogue and fill a cart; students can also create an account.
+Built with Expo SDK 58, React Native, TypeScript and Supabase as one app that grows over 20
+assignments.
+
+[Watch the 70-second demo](docs/evidence/a20-demo.mp4): browse, edit the cart, sign up, view the
+profile, return to the catalogue and log out.
+
+| Home | Category | Cart | Profile |
+| --- | --- | --- | --- |
+| ![Home](docs/evidence/a13-bar-home.jpg) | ![Category](docs/evidence/a15-category.jpg) | ![Cart](docs/evidence/a14-cart.jpg) | ![Profile](docs/evidence/a19-profile-logout.jpg) |
 
 ## Run it
 
@@ -117,6 +126,18 @@ This guard is for convenience, not security. Someone could change the app on the
 real protection is on the server, in the grants and row policies. The name shown comes from
 `user_metadata`, which users can edit, so it must never decide what someone is allowed to do.
 
+```mermaid
+stateDiagram-v2
+    [*] --> Guest
+    Guest --> Form: open Profile without a session
+    Form --> Form: invalid details, offline, or email not confirmed
+    Form --> SignedIn: server returns a session
+    SignedIn --> SignedIn: restart the app
+    SignedIn --> Guest: log out (cart emptied)
+    SignedIn --> SessionEnded: server refuses the session (cart emptied)
+    SessionEnded --> Form: sign in again
+```
+
 **Staying signed in.** On a phone, the Supabase client keeps the session in AsyncStorage, so it
 survives closing the app. Tokens are refreshed only while the app is in front (`AuthLifecycle`). The
 app never stores its own "is logged in" flag.
@@ -191,6 +212,16 @@ To repeat the API tests, import
 [docs/campusstore.postman_collection.json](docs/campusstore.postman_collection.json) into Postman and
 create an environment with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
 
+## Known limitations
+
+- Tested on an Android emulator against a local Supabase stack. A hosted project, a physical phone
+  and iOS have not been tested; iOS and web are only known to bundle without errors.
+- The search box shows what is typed but does not filter anything yet.
+- The cart is lost when the app restarts, and keeps the price from when an item was added.
+- There is no checkout, order history, password reset or in-app email confirmation screen.
+- Requests have no timeout. If the server accepts a connection but never answers, the spinner stays.
+- Product photos are links to Unsplash and can stop working.
+
 ## Milestones
 
 Each milestone is a commit with a matching tag (`assignment-1`, `assignment-2`, ...). What was
@@ -217,3 +248,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-17` | Sign-up and sign-in through Supabase Auth, with pending, error and no-session handling |
 | `assignment-18` | Profile screen guarded by session and server checks |
 | `assignment-19` | Saved session, token refresh lifecycle, logout, cart isolation between accounts |
+| `assignment-20` | Integrated regression, permission checks for signed-in users, final documentation and demo |

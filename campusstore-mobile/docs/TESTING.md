@@ -293,3 +293,31 @@ emptied whenever the signed-in user id changes.
 | App sent to the background and brought back | Works. Token refresh after the one-hour expiry was not waited for |
 
 ![Log out](evidence/a19-profile-logout.jpg) ![After logout](evidence/a19-after-logout.jpg) ![Second account](evidence/a19-second-account.jpg) ![Failed logout](evidence/a19-logout-failed.jpg)
+
+## A20: integrated check
+
+[Demo recording](evidence/a20-demo.mp4) (69 seconds): guest browses two categories, adds 4 items
+(₹539.00), removes one in the cart (3 items, ₹459.00), signs up, sees the profile, returns to the same
+cart, logs out, and the cart is gone.
+
+| Check | Observed |
+| --- | --- |
+| Fresh `git clone`, `npm ci`, typecheck, unit tests | Passes; 18 of 18 tests; only `.env.example` is present, no `.env` |
+| `npx expo-doctor` | 20 of 20 checks pass |
+| `npx expo export --platform all` | Android, iOS and web bundles build |
+| Signed-in user reads both tables | 200 |
+| Signed-in user PATCHes, POSTs or DELETEs catalogue rows | 403, `42501 permission denied`; price still 50.00 |
+| Guest writes | 401, see A8 |
+| No `.env`: Home, Profile and the sign-in form | Each shows the "Supabase is not configured" message, no crash |
+
+Where the other required cases were tested:
+
+| Case | Milestone |
+| --- | --- |
+| Offline catalogue | A9, A10 |
+| Offline sign-in and profile | A17, A18 |
+| Invalid category | A10 |
+| Wrong credentials, sign-up without a session | A17 |
+| Restart with a saved session, two-account isolation | A19 |
+
+![Missing configuration](evidence/a20-missing-config.jpg)
