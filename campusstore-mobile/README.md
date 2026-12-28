@@ -48,6 +48,10 @@ development project, in this order:
 | File | What it does |
 | --- | --- |
 | [database/schema.sql](database/schema.sql) | Creates `category` and `products`, with constraints and RLS enabled |
+| [database/seed.sql](database/seed.sql) | Adds 6 categories and 25 products; safe to run again |
+
+[database/queries.sql](database/queries.sql) holds the everyday stock questions: filter, search, sort,
+join, count and one targeted update.
 
 ```mermaid
 erDiagram
@@ -87,3 +91,4 @@ tested, and what was observed, is in [docs/TESTING.md](docs/TESTING.md).
 | `assignment-4` | Typed `Product` data linked by `categoryId`, reusable `ProductCard`, ADD placeholder alert |
 | `assignment-5` | Two-column `FlatList`, product count header, separate empty and not-found screens |
 | `assignment-6` | `category` and `products` tables with keys, constraints and RLS. The app still uses local arrays |
+| `assignment-7` | Seed data and SQL query exercises |

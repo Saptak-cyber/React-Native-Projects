@@ -79,3 +79,19 @@ Bad writes were tried inside one transaction that was rolled back at the end.
 | Product in category 999999 | Rejected: `products_category_id_fkey` |
 | Product with no category | Rejected: not-null constraint |
 | Delete a category that has a product | Rejected: `products_category_id_fkey` |
+
+## A7: seed data and queries
+
+| Check | Observed |
+| --- | --- |
+| `seed.sql` | 6 categories, 25 products: Stationery 5, Snacks 4, Study Gear 5, Bottles 3, Room Essentials 4, Campus Wear 4 |
+| `seed.sql` run a second time | Counts unchanged, no duplicates |
+| Generated ids | Categories started at 6, not 1, because the rolled-back A6 tests used up earlier ids. This is why the seed looks ids up by name |
+| Products in Bottles | Gym Shaker, Matte Steel Bottle, Wood-Grain Flask |
+| Name contains "PEN", any case | Colour Pencil Set, Metal Ball Pen, Smooth Gel Pen |
+| Under ₹100, cheapest first | 8 rows, from Masala Rice Crisps (₹20) to Dark Chocolate Chunks (₹95) |
+| Join to category names | 25 rows |
+| Update the Ruled Notebook image | `UPDATE 1`, only that row returned |
+
+Rows were added with SQL. The brief also asks for one row added by hand in the Supabase Table Editor,
+which has not been done.
