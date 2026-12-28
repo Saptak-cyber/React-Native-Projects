@@ -1,9 +1,18 @@
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import CategoryCard from '@/components/CategoryCard';
 import { Colors } from '@/constants/theme';
+import { categories, type Category } from '@/data/categories';
 
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleCategoryPress = (category: Category) => {
+    Alert.alert(category.name, `You picked ${category.name}.`);
+  };
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
       <View style={styles.header}>
@@ -27,15 +36,40 @@ export default function HomeScreen() {
             placeholder="Search campus essentials"
             placeholderTextColor={Colors.textMuted}
             accessibilityLabel="Search campus essentials"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
           />
+          {searchQuery.length > 0 && (
+            <Pressable
+              onPress={() => setSearchQuery('')}
+              hitSlop={12}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search">
+              <Text style={styles.clearIcon}>✕</Text>
+            </Pressable>
+          )}
         </View>
 
-        <ScrollView contentContainerStyle={styles.scrollContent}>
+        {searchQuery.trim().length > 0 && (
+          <Text style={styles.searchPreview}>Searching for: {searchQuery.trim()}</Text>
+        )}
+
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled">
           <Text style={styles.sectionTitle}>Shop by Category</Text>
           <Text style={styles.sectionIntro}>
             Everything between your hostel room and the lecture hall: stationery, snacks, study
             gear, bottles and room essentials.
           </Text>
+
+          <View style={styles.categoryGrid}>
+            {categories.map((category) => (
+              <View key={category.id} style={styles.categoryCell}>
+                <CategoryCard category={category} onPress={handleCategoryPress} />
+              </View>
+            ))}
+          </View>
         </ScrollView>
       </View>
     </SafeAreaView>
@@ -110,6 +144,17 @@ const styles = StyleSheet.create({
     color: Colors.text,
     paddingVertical: 0,
   },
+  clearIcon: {
+    marginLeft: 10,
+    fontSize: 16,
+    color: Colors.textMuted,
+  },
+  searchPreview: {
+    marginHorizontal: 20,
+    marginTop: 10,
+    fontSize: 14,
+    color: Colors.textMuted,
+  },
   scrollContent: {
     padding: 20,
   },
@@ -123,5 +168,16 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     color: Colors.textMuted,
+  },
+  // Two cells of 50% fit on each row; the negative margin cancels the outer cell padding.
+  categoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginTop: 12,
+    marginHorizontal: -6,
+  },
+  categoryCell: {
+    width: '50%',
+    padding: 6,
   },
 });

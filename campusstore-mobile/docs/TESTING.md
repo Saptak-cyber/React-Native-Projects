@@ -12,3 +12,15 @@ Results observed while building each milestone. Unless a row says otherwise, tes
 | `tsc --noEmit` and `expo lint` | Both pass |
 
 ![Home](evidence/a01-home.jpg) ![Home on a small phone](evidence/a01-small-phone.jpg)
+
+## A2: search state and category grid
+
+| Check | Observed |
+| --- | --- |
+| Empty search | No clear button, no preview |
+| Only spaces typed | Clear button appears, preview stays hidden |
+| "gel pen" typed | "Searching for: gel pen" shown |
+| Clear pressed | Input, preview and clear button all gone |
+| Each of the six cards tapped | Alert names the tapped category every time |
+
+![Category grid](evidence/a02-grid.jpg) ![Search preview](evidence/a02-search.jpg) ![Alert](evidence/a02-alert.jpg)
